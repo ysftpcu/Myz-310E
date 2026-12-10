@@ -18,6 +18,8 @@
 | Bilginin cevap pozisyonuna taşındığı katmanlar | 15–17 (17. katman attention: 0,55 geri kazanım) |
 | Deney 2: düşünme modu açıkken genel doğruluk | %95 (doğrudan cevapta %50–61); farklı birim adında %80 (doğrudan %7–10) |
 | Deney 2: boyutu M, L, T, I üsleriyle açıkça yazdırma | %21–24 doğru |
+| Deney 3: sadece 8 boyutlu boyut alt uzayını "uzunluk" yapmak (m + kg → m + km yönünde) | %74 geri kazanım, 5. katman (rastgele alt uzay: %0) |
+| Deney 3: boyut alt uzayı kg'de kalıp geri kalan km'den gelince | %61 geri kazanım (bilgi bu alt uzayın dışında da var) |
 
 Özet: Model birimlerin boyutunu içeride neredeyse hatasız kodluyor, ama "aynı boyutta mı?" kararında sembol örtüşmesine de güçlü biçimde dayanıyor. Düşünme modu açıldığında aynı sorularda doğruluk %95'e çıkıyor; yani sorun bilginin yokluğu değil, doğrudan cevapta kullanılmaması.
 
@@ -37,11 +39,13 @@ notebooks/
   MYZ310E_boyut_temsili.ipynb   Ana deney: davranış, regresyon, probe, activation patching
   MYZ310E_kontrol.ipynb         Kontrol: iki soru kalıbı × iki seed
   MYZ310E_deney2_dusunme.ipynb  Deney 2: düşünme modu ve boyutu doğrudan sorma
+  MYZ310E_deney3_boyut_alt_uzayi.ipynb  Deney 3: boyut alt uzayına nedensel müdahale
 results/
   ana_deney/                    F1–F6 figürleri, CSV'ler, summary.json
   kontrol_deneyi/               C1–C2 figürleri, CSV, control_summary.json
   ek_analiz/                    F7: SI öneki ve farklı birim adı ayrımı
   deney2/                       D1–D2 figürleri, model metinleri, deney2_summary.json
+  deney3/                       E1–E2 figürleri, katman bazında sonuçlar, deney3_summary.json
 scripts/
   onek_analizi.py               F7'yi behavior.csv'den yeniden üretir (GPU gerekmez)
 ```

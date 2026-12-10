@@ -1,0 +1,101 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "dtype": "torch.float16",
+  "seed": 0,
+  "minutes": 5.1,
+  "n_pairs": 64,
+  "pair_mode": "both answered correctly",
+  "ld_clean": 2.307861328125,
+  "ld_corrupt": -6.56884765625,
+  "subspace_rank": 8,
+  "classes": [
+    "energy",
+    "force",
+    "frequency",
+    "length",
+    "mass",
+    "power",
+    "pressure",
+    "time",
+    "voltage"
+  ],
+  "subspace_heldout_acc_best": {
+    "layer": 14,
+    "acc": 0.9411764705882353
+  },
+  "best_layer_dim_swap": 5,
+  "at_best_layer": {
+    "A_dim_swap": {
+      "value": 0.7372040152549744,
+      "lo": 0.6643976882100106,
+      "hi": 0.8063373565673828,
+      "flip_rate": 0.46875
+    },
+    "A_random": {
+      "value": 0.003300420707091689,
+      "lo": -0.0008689554044394754,
+      "hi": 0.0072561253211461,
+      "flip_rate": 0.0
+    },
+    "D_identity_swap": {
+      "value": 0.6064523458480835,
+      "lo": 0.5190036207437515,
+      "hi": 0.6899000510573386,
+      "flip_rate": 0.34375
+    },
+    "D_random": {
+      "value": 0.9863857626914978,
+      "lo": 0.9725470334291458,
+      "hi": 1.0010252982378005,
+      "flip_rate": 0.953125
+    },
+    "full_patch": {
+      "value": 0.9907312989234924,
+      "lo": 0.9767454177141189,
+      "hi": 1.0055434972047805,
+      "flip_rate": 0.953125
+    },
+    "E_ablate": {
+      "value": 0.20674386620521545,
+      "lo": 0.15096726827323437,
+      "hi": 0.2655888840556144,
+      "flip_rate": 0.421875
+    },
+    "E_random": {
+      "value": 0.0021177700255066156,
+      "lo": -0.0014103376015555114,
+      "hi": 0.005765038833487779,
+      "flip_rate": 0.0
+    }
+  },
+  "max_over_layers": {
+    "A_dim_swap": {
+      "layer": 5,
+      "value": 0.7372040152549744
+    },
+    "A_random": {
+      "layer": 9,
+      "value": 0.006078274920582771
+    },
+    "D_identity_swap": {
+      "layer": 2,
+      "value": 0.8105833530426025
+    },
+    "D_random": {
+      "layer": 0,
+      "value": 1.0011276006698608
+    },
+    "full_patch": {
+      "layer": 0,
+      "value": 1.0022553205490112
+    },
+    "E_ablate": {
+      "layer": 1,
+      "value": 0.20833906531333923
+    },
+    "E_random": {
+      "layer": 6,
+      "value": 0.0036029594484716654
+    }
+  }
+}
