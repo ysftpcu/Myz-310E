@@ -1,0 +1,188 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "n_questions": 210,
+  "minutes": 18.4,
+  "accuracy": {
+    "K0": {
+      "identical": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alias_prefix": [
+        0.6,
+        0.433,
+        0.767
+      ],
+      "alias_name": [
+        0.1,
+        0.0,
+        0.233
+      ],
+      "same_dim_no_overlap": [
+        0.367,
+        0.2,
+        0.533
+      ],
+      "same_dim_overlap": [
+        0.467,
+        0.3,
+        0.633
+      ],
+      "diff_dim_no_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "diff_dim_overlap": [
+        0.733,
+        0.567,
+        0.867
+      ]
+    },
+    "K1": {
+      "identical": [
+        0.9,
+        0.8,
+        1.0
+      ],
+      "alias_prefix": [
+        0.067,
+        0.0,
+        0.167
+      ],
+      "alias_name": [
+        0.067,
+        0.0,
+        0.167
+      ],
+      "same_dim_no_overlap": [
+        0.2,
+        0.067,
+        0.333
+      ],
+      "same_dim_overlap": [
+        0.467,
+        0.3,
+        0.667
+      ],
+      "diff_dim_no_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "diff_dim_overlap": [
+        0.8,
+        0.633,
+        0.933
+      ]
+    },
+    "K2": {
+      "identical": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alias_prefix": [
+        0.933,
+        0.833,
+        1.0
+      ],
+      "alias_name": [
+        0.9,
+        0.767,
+        1.0
+      ],
+      "same_dim_no_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "same_dim_overlap": [
+        0.933,
+        0.833,
+        1.0
+      ],
+      "diff_dim_no_overlap": [
+        0.3,
+        0.133,
+        0.467
+      ],
+      "diff_dim_overlap": [
+        0.3,
+        0.133,
+        0.467
+      ]
+    },
+    "K3": {
+      "identical": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alias_prefix": [
+        0.967,
+        0.9,
+        1.0
+      ],
+      "alias_name": [
+        0.8,
+        0.633,
+        0.933
+      ],
+      "same_dim_no_overlap": [
+        0.967,
+        0.9,
+        1.0
+      ],
+      "same_dim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "diff_dim_no_overlap": [
+        0.933,
+        0.833,
+        1.0
+      ],
+      "diff_dim_overlap": [
+        0.967,
+        0.9,
+        1.0
+      ]
+    }
+  },
+  "overall": {
+    "K0": 0.61,
+    "K1": 0.5,
+    "K2": 0.767,
+    "K3": 0.948
+  },
+  "forced_answers": {
+    "K2": 188,
+    "K3": 11
+  },
+  "think_tokens_median": 510.0,
+  "explicit_dimension_accuracy": {
+    "single": 0.235,
+    "composite": 0.214
+  },
+  "same_dim_accuracy_by_knowledge": {
+    "K0": {
+      "both_known": 0.25,
+      "not_known": 0.398
+    },
+    "K1": {
+      "both_known": 0.083,
+      "not_known": 0.213
+    },
+    "K2": {
+      "both_known": 1.0,
+      "not_known": 0.935
+    },
+    "K3": {
+      "both_known": 0.917,
+      "not_known": 0.935
+    }
+  }
+}

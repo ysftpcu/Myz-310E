@@ -16,8 +16,12 @@
 | Regresyon: aynı boyutun etkisi / ortak sembolün etkisi | +4,1 / +2,7 logit |
 | Probe: görülmemiş birimlerde boyut sınıflandırma (15. katman) | %96 (rastgele model ve karıştırılmış etiket: ~%11) |
 | Bilginin cevap pozisyonuna taşındığı katmanlar | 15–17 (17. katman attention: 0,55 geri kazanım) |
+| Deney 2: düşünme modu açıkken genel doğruluk | %95 (doğrudan cevapta %50–61); farklı birim adında %80 (doğrudan %7–10) |
+| Deney 2: boyutu M, L, T, I üsleriyle açıkça yazdırma | %21–24 doğru |
 
-Özet: Model birimlerin boyutunu içeride neredeyse hatasız kodluyor, ama "aynı boyutta mı?" kararında sembol örtüşmesine de güçlü biçimde dayanıyor.
+Özet: Model birimlerin boyutunu içeride neredeyse hatasız kodluyor, ama "aynı boyutta mı?" kararında sembol örtüşmesine de güçlü biçimde dayanıyor. Düşünme modu açıldığında aynı sorularda doğruluk %95'e çıkıyor; yani sorun bilginin yokluğu değil, doğrudan cevapta kullanılmaması.
+
+Deney 2 notu: "Önce boyutları yaz" koşulunda (K2) cevapların 188/210'u metinden okunamadı ve logit'ten zorla alındı; bu koşul her soruya "evet" demeye kaydığı için (farklı boyutta %30) güvenilir sayılmamalı. Düşünme modunda zorla alınan cevap 11/210.
 
 ## Klasör yapısı
 
@@ -32,11 +36,12 @@ presentation/
 notebooks/
   MYZ310E_boyut_temsili.ipynb   Ana deney: davranış, regresyon, probe, activation patching
   MYZ310E_kontrol.ipynb         Kontrol: iki soru kalıbı × iki seed
-  MYZ310E_deney2_dusunme.ipynb  Deney 2: düşünme modu ve boyutu doğrudan sorma (hazır, henüz çalıştırılmadı)
+  MYZ310E_deney2_dusunme.ipynb  Deney 2: düşünme modu ve boyutu doğrudan sorma
 results/
   ana_deney/                    F1–F6 figürleri, CSV'ler, summary.json
   kontrol_deneyi/               C1–C2 figürleri, CSV, control_summary.json
   ek_analiz/                    F7: SI öneki ve farklı birim adı ayrımı
+  deney2/                       D1–D2 figürleri, model metinleri, deney2_summary.json
 scripts/
   onek_analizi.py               F7'yi behavior.csv'den yeniden üretir (GPU gerekmez)
 ```
