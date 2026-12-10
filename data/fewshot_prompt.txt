@@ -1,0 +1,22 @@
+Answer each question with Yes or No.
+
+Question: Can the quantities 2 A and 4 A be added together, i.e. do they have the same physical dimensions?
+Answer: Yes
+
+Question: Can the quantities 3 K and 1 mol be added together, i.e. do they have the same physical dimensions?
+Answer: No
+
+Question: Can the quantities 5 C and 2 A·s be added together, i.e. do they have the same physical dimensions?
+Answer: Yes
+
+Question: Can the quantities 4 C and 8 C/s be added together, i.e. do they have the same physical dimensions?
+Answer: No
+
+Question: Can the quantities 6 mA and 2 A be added together, i.e. do they have the same physical dimensions?
+Answer: Yes
+
+Question: Can the quantities 7 mol and 9 A be added together, i.e. do they have the same physical dimensions?
+Answer: No
+
+Question: Can the quantities 3 J and 5 N·m be added together, i.e. do they have the same physical dimensions?
+Answer:

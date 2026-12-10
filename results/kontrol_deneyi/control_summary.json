@@ -1,0 +1,248 @@
+{
+  "A: added together | seed 0": {
+    "accuracy": {
+      "identical": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alias_prefix": [
+        0.614,
+        0.471,
+        0.75
+      ],
+      "alias_name": [
+        0.117,
+        0.039,
+        0.213
+      ],
+      "same_dim_no_overlap": [
+        0.281,
+        0.2,
+        0.369
+      ],
+      "same_dim_overlap": [
+        0.531,
+        0.37,
+        0.693
+      ],
+      "diff_dim_no_overlap": [
+        0.969,
+        0.938,
+        0.994
+      ],
+      "diff_dim_overlap": [
+        0.825,
+        0.762,
+        0.881
+      ]
+    },
+    "regression": {
+      "intercept": [
+        -6.301,
+        -6.981,
+        -5.632
+      ],
+      "same dimension": [
+        3.893,
+        3.301,
+        4.512
+      ],
+      "shared root symbol": [
+        2.714,
+        2.024,
+        3.375
+      ],
+      "composite": [
+        0.242,
+        -0.443,
+        0.893
+      ]
+    }
+  },
+  "A: added together | seed 1": {
+    "accuracy": {
+      "identical": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alias_prefix": [
+        0.625,
+        0.5,
+        0.747
+      ],
+      "alias_name": [
+        0.111,
+        0.04,
+        0.206
+      ],
+      "same_dim_no_overlap": [
+        0.281,
+        0.205,
+        0.373
+      ],
+      "same_dim_overlap": [
+        0.531,
+        0.368,
+        0.697
+      ],
+      "diff_dim_no_overlap": [
+        0.975,
+        0.95,
+        0.994
+      ],
+      "diff_dim_overlap": [
+        0.844,
+        0.787,
+        0.894
+      ]
+    },
+    "regression": {
+      "intercept": [
+        -6.725,
+        -7.325,
+        -6.11
+      ],
+      "same dimension": [
+        4.131,
+        3.549,
+        4.755
+      ],
+      "shared root symbol": [
+        2.962,
+        2.355,
+        3.546
+      ],
+      "composite": [
+        0.33,
+        -0.316,
+        0.99
+      ]
+    }
+  },
+  "B: same dimension | seed 0": {
+    "accuracy": {
+      "identical": [
+        0.994,
+        0.98,
+        1.0
+      ],
+      "alias_prefix": [
+        0.253,
+        0.145,
+        0.381
+      ],
+      "alias_name": [
+        0.039,
+        0.0,
+        0.092
+      ],
+      "same_dim_no_overlap": [
+        0.388,
+        0.292,
+        0.478
+      ],
+      "same_dim_overlap": [
+        0.744,
+        0.576,
+        0.886
+      ],
+      "diff_dim_no_overlap": [
+        0.95,
+        0.912,
+        0.981
+      ],
+      "diff_dim_overlap": [
+        0.738,
+        0.669,
+        0.8
+      ]
+    },
+    "regression": {
+      "intercept": [
+        -7.416,
+        -7.907,
+        -6.871
+      ],
+      "same dimension": [
+        3.496,
+        2.989,
+        4.006
+      ],
+      "shared root symbol": [
+        2.411,
+        1.837,
+        2.933
+      ],
+      "composite": [
+        2.756,
+        2.214,
+        3.288
+      ]
+    }
+  },
+  "B: same dimension | seed 1": {
+    "accuracy": {
+      "identical": [
+        0.981,
+        0.957,
+        1.0
+      ],
+      "alias_prefix": [
+        0.182,
+        0.087,
+        0.286
+      ],
+      "alias_name": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "same_dim_no_overlap": [
+        0.381,
+        0.294,
+        0.473
+      ],
+      "same_dim_overlap": [
+        0.75,
+        0.593,
+        0.895
+      ],
+      "diff_dim_no_overlap": [
+        0.975,
+        0.95,
+        0.994
+      ],
+      "diff_dim_overlap": [
+        0.731,
+        0.669,
+        0.8
+      ]
+    },
+    "regression": {
+      "intercept": [
+        -7.519,
+        -8.043,
+        -7.04
+      ],
+      "same dimension": [
+        3.481,
+        3.015,
+        3.981
+      ],
+      "shared root symbol": [
+        2.566,
+        2.048,
+        3.063
+      ],
+      "composite": [
+        2.718,
+        2.205,
+        3.281
+      ]
+    }
+  },
+  "model": "Qwen/Qwen3-1.7B",
+  "minutes": 3.7
+}
