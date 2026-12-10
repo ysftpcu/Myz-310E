@@ -27,11 +27,12 @@ data/
   fewshot_prompt.txt            kullanılan prompt'un tam metni
 notes/
   proje_dokumani.pdf            deney tasarımı, sonuçlar, plan ve kaynaklar
-presentation/                   ders sunumu (PDF/PPTX)
+presentation/
+  sunum.pdf                     ders sunumu (11 slayt)
 notebooks/
   MYZ310E_boyut_temsili.ipynb   Ana deney: davranış, regresyon, probe, activation patching
   MYZ310E_kontrol.ipynb         Kontrol: iki soru kalıbı × iki seed
-  MYZ310E_deney2_dusunme.ipynb  Deney 2: düşünme modu ve boyutu doğrudan sorma
+  MYZ310E_deney2_dusunme.ipynb  Deney 2: düşünme modu ve boyutu doğrudan sorma (hazır, henüz çalıştırılmadı)
 results/
   ana_deney/                    F1–F6 figürleri, CSV'ler, summary.json
   kontrol_deneyi/               C1–C2 figürleri, CSV, control_summary.json
@@ -72,9 +73,14 @@ python scripts/onek_analizi.py results/ana_deney/behavior.csv results/ek_analiz
 
 ## Kaynaklar
 
-- Qwen3: https://huggingface.co/Qwen/Qwen3-1.7B
-- Language Models Compare Quantities Using Number-specific and Unit-specific Heuristics, arXiv:2606.03982 (2026)
-- CMPhysBench, arXiv:2508.18124 (2025)
+- Qwen Team (2025). *Qwen3 Technical Report.* arXiv:2505.09388. Model: https://huggingface.co/Qwen/Qwen3-1.7B
+- Sasaki, Kamoda, Takahashi, Sato, Inui, Sakaguchi, Heinzerling (2026). *Language Models Compare Quantities Using Number-specific and Unit-specific Heuristics.* arXiv:2606.03982
+- Wang ve ark. (2026). *CMPhysBench: A Benchmark for Evaluating Large Language Models in Condensed Matter Physics.* ICLR 2026. arXiv:2508.18124
+- Meng, Bau, Andonian, Belinkov (2022). *Locating and Editing Factual Associations in GPT.* NeurIPS 2022. arXiv:2202.05262
+- Heimersheim, Nanda (2024). *How to Use and Interpret Activation Patching.* arXiv:2404.15255
+- Zhang, Nanda (2024). *Towards Best Practices of Activation Patching in Language Models: Metrics and Methods.* ICLR 2024
+- Hewitt, Liang (2019). *Designing and Interpreting Probes with Control Tasks.* EMNLP-IJCNLP 2019. arXiv:1909.03368
+- Belinkov (2022). *Probing Classifiers: Promises, Shortcomings, and Advances.* Computational Linguistics 48(1)
 
 ## Not
 
