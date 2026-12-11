@@ -1,0 +1,4 @@
+model,layers_probe_best,probe_best_acc,probe_random,crossover_layer,attn_peak_layer,attn_peak,beta_same_dim,beta_shared_symbol,acc_identical,acc_same_dim_alias,acc_same_dim_no_overlap,acc_same_dim_overlap,acc_diff_dim_no_overlap,acc_diff_dim_overlap
+Qwen3-0.6B,17,0.971,0.116,15,17,0.365,0.2,0.26,0.487,0.094,0.275,0.619,0.931,0.706
+Qwen3-1.7B,15,0.958,0.116,15,17,0.552,4.06,2.71,1.0,0.375,0.281,0.531,0.969,0.831
+Qwen3-4B,26,0.987,0.145,19,29,0.157,12.56,1.03,1.0,0.669,0.494,0.594,0.981,0.925

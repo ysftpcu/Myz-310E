@@ -1,0 +1,119 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "dtype": "torch.float16",
+  "seed": 0,
+  "minutes": 83.1,
+  "behavior": {
+    "identical": {
+      "acc": 1.0,
+      "acc_lo": 1.0,
+      "acc_hi": 1.0,
+      "ld": 13.0630859375,
+      "ld_lo": 12.748473240395786,
+      "ld_hi": 13.391868406648088,
+      "n": 160,
+      "n_pairs": 62
+    },
+    "same_dim_alias": {
+      "acc": 0.66875,
+      "acc_lo": 0.5739197530864197,
+      "acc_hi": 0.7580524739528409,
+      "ld": 2.813671875,
+      "ld_lo": 1.2062336934216698,
+      "ld_hi": 4.381431781045752,
+      "n": 160,
+      "n_pairs": 96
+    },
+    "same_dim_no_overlap": {
+      "acc": 0.49375,
+      "acc_lo": 0.4048814299197735,
+      "acc_hi": 0.5915205792682926,
+      "ld": 1.57578125,
+      "ld_lo": 0.13716619318181822,
+      "ld_hi": 2.915834101071148,
+      "n": 160,
+      "n_pairs": 124
+    },
+    "same_dim_overlap": {
+      "acc": 0.59375,
+      "acc_lo": 0.42661739374273927,
+      "acc_hi": 0.7595183051618283,
+      "ld": 2.45693359375,
+      "ld_lo": 0.5382285329772388,
+      "ld_hi": 4.282796364744884,
+      "n": 160,
+      "n_pairs": 30
+    },
+    "diff_dim_no_overlap": {
+      "acc": 0.98125,
+      "acc_lo": 0.95625,
+      "acc_hi": 1.0,
+      "ld": -11.0595703125,
+      "ld_lo": -11.576386718750001,
+      "ld_hi": -10.5366015625,
+      "n": 160,
+      "n_pairs": 160
+    },
+    "diff_dim_overlap": {
+      "acc": 0.925,
+      "acc_lo": 0.88125,
+      "acc_hi": 0.9625,
+      "ld": -9.26328125,
+      "ld_lo": -10.113271484375,
+      "ld_hi": -8.4345361328125,
+      "n": 160,
+      "n_pairs": 160
+    }
+  },
+  "regression": {
+    "intercept": {
+      "beta": -10.442943759450936,
+      "lo": -11.798914229110657,
+      "hi": -9.165707917111492
+    },
+    "same dimension": {
+      "beta": 12.564367082539688,
+      "lo": 11.410915723103248,
+      "hi": 13.736449363214508
+    },
+    "shared symbol": {
+      "beta": 1.0330560306284122,
+      "lo": -0.29364721630096374,
+      "hi": 2.456375613094992
+    },
+    "composite unit": {
+      "beta": -0.27546964057230267,
+      "lo": -1.8958289575956007,
+      "hi": 1.3363885003867344
+    }
+  },
+  "probe": {
+    "classes": [
+      "energy",
+      "force",
+      "frequency",
+      "length",
+      "mass",
+      "power",
+      "pressure",
+      "time",
+      "voltage"
+    ],
+    "chance": 0.1111111111111111,
+    "best_layer": 26,
+    "best_acc": 0.9871323529411765,
+    "random_best": 0.14522058823529413,
+    "shuffled_best": 0.1056985294117647
+  },
+  "patching": {
+    "n_pairs": 64,
+    "pair_mode": "same-dim different-unit vs diff-dim, both answered correctly",
+    "ld_clean": 7.12939453125,
+    "ld_corrupt": -12.178955078125,
+    "crossover_layer": 19,
+    "attn_peak_layer": 29,
+    "mlp_peak_layer": 26,
+    "attn_peak": 0.15670084953308105,
+    "mlp_peak": 0.1443600058555603
+  }
+}
