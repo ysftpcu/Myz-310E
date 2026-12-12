@@ -34,8 +34,6 @@ Deney 2 notu: "Önce boyutları yaz" koşulunda (K2) cevapların 188/210'u metin
 data/
   units.csv                     62 birim ve (M, L, T, I) boyut üsleri
   fewshot_prompt.txt            kullanılan prompt'un tam metni
-notes/
-  proje_dokumani.pdf            deney tasarımı, sonuçlar, plan ve kaynaklar
 presentation/
   sunum.pdf                     ders sunumu (11 slayt)
 notebooks/
