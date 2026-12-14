@@ -2,76 +2,87 @@
 
 İTÜ MYZ 310E (Machine Learning in Physics) dersi için mekanistik yorumlanabilirlik çalışması.
 
-**Soru:** Qwen3-1.7B, iki niceliğin aynı fiziksel boyutta olup olmadığına karar verirken gerçek boyuta mı, yoksa birim sembollerinin yüzeysel benzerliğine mi bakıyor? Boyut bilgisi modelin içinde nerede temsil ediliyor ve karara nasıl taşınıyor?
+**Soru:** Qwen3-1.7B, iki niceliğin aynı fiziksel boyutta olup olmadığına karar verirken gerçek boyuta mı, yoksa birim sembollerinin yüzeysel benzerliğine mi bakıyor? Boyut bilgisi modelin içinde nerede temsil ediliyor, karara nasıl taşınıyor ve bu bilgi daha güvenilir bir birim kontrolü için kullanılabilir mi?
 
-*English summary: A mechanistic interpretability study of how Qwen3-1.7B judges whether two physical quantities share a dimension. Behavioural tests with counterfactual unit pairs, held-out-unit linear probes and single-position activation patching.*
+*English summary: A mechanistic interpretability study of how Qwen3 models judge whether two physical quantities share a dimension. The model encodes unit dimensions almost perfectly (held-out linear probe: 96–99%), yet its direct answers lean heavily on surface symbol overlap. Activation patching and subspace interventions show where and how the dimension signal reaches the answer. Thinking mode and larger models make better use of it. A probe that reads the dimension straight from the residual stream reaches 99% on single-symbol units with one forward pass, compared with 92% for thinking mode at about 530 generated tokens.*
 
-## Ana bulgular
+## Özet
 
-| Bulgu | Sayı |
+1. **Bilgi var:** Model birimlerin boyutunu içeride neredeyse hatasız tutuyor. Hiç görmediği birimlerde probe %96, rastgele model ve karıştırılmış etiketlerde ~%11.
+2. **Ama doğrudan cevapta kullanılmıyor:** Karar sembol benzerliğine neredeyse boyut kadar bakıyor. Aynı boyutta ama adı farklı birimlerde (s + h, J + eV) doğruluk %12.
+3. **Kullanıldığında karar ona dayanıyor:** Bilgi 15–17. katmanlarda cevaba taşınıyor. Sadece boyut alt uzayını değiştirmek cevabı %74 çeviriyor, aynı boyutta rastgele bir alt uzay %0.
+4. **Akıl yürütme ve ölçek düzeltiyor:** Düşünme modunda doğruluk %61'den %95'e çıkıyor. 4B modelde sembolün etkisi istatistiksel olarak kayboluyor.
+5. **Öneri:** Modelin iç temsilini okuyan bir birim kontrolcüsü. Tek sembollü birimlerde %99 doğru, metin üretmiyor.
+
+## Deneyler
+
+| Deney | Soru | Ana sonuç | Notebook | Sonuçlar |
+|---|---|---|---|---|
+| Ana deney | Karar boyuta mı, sembole mi dayanıyor? Bilgi nerede? | Sembol etkisi boyutun ~2/3'ü (+2,7 / +4,1 logit). Probe %96 (15. katman). Taşınma 15–17. katmanlarda, en çok 17. katman attention'ı (0,55). | `MYZ310E_boyut_temsili.ipynb` | `results/ana_deney` |
+| Kontrol | Sonuç soru kalıbına mı bağlı? | İki kalıp × iki seed: farklı adlı birimlerde hep %0–12. | `MYZ310E_kontrol.ipynb` | `results/kontrol_deneyi` |
+| Ek analiz | Önek (m–km) ile farklı ad (s–h) ayrımı | Önekte %61, farklı adda %12 (önek sonucu kalıba bağlı) | `scripts/onek_analizi.py` | `results/ek_analiz` |
+| Deney 2 | Model bilgiyi kullanabiliyor mu? | Düşünme modu: %61 → %95, farklı adlı birimlerde %10 → %80. | `MYZ310E_deney2_dusunme.ipynb` | `results/deney2` |
+| Deney 3 | Kararı boyut mu çeviriyor, birimin kimliği mi? | Boyut alt uzayı takası %74 (rastgele %0). Bilgi bu alt uzayın dışında da var (kimlik takası %61). | `MYZ310E_deney3_boyut_alt_uzayi.ipynb` | `results/deney3` |
+| Ölçek | Model büyüyünce ne değişiyor? | Probe her boyutta %97–99. Sembol / boyut etkisi: 1.7B 2,7 / 4,1, 4B 1,0 / 12,6. 0.6B görevi yapamıyor. | `MYZ310E_ana_deney_0.6B.ipynb`, `_4B.ipynb` | `results/olcek` |
+| Deney 4 · öneri | İç temsili okuyan kontrolcü işe yarar mı? | Tek sembollü birimlerde doğrudan %57, düşünme %92, **probe %99**. Hibrit (bileşik birimde düşünme modu): %98. | `MYZ310E_deney4_probe_kontrolcusu.ipynb` | `results/deney4` |
+| Deney 4 · ölçek | Kontrolcü başka model boyutlarında da çalışıyor mu? | Henüz çalıştırılmadı | `MYZ310E_deney4_0.6B.ipynb`, `_4B.ipynb` | — |
+
+### Bazı figürler
+
+| | |
 |---|---|
-| Aynı sembol (J + J) | %100 doğru |
-| Farklı boyut (m + s) | %97 doğru |
-| Aynı boyut, farklı birim adı (s + h, J + eV) | %12 doğru (iki soru kalıbı × iki seed'de %0–12) |
-| Regresyon: aynı boyutun etkisi / ortak sembolün etkisi | +4,1 / +2,7 logit |
-| Probe: görülmemiş birimlerde boyut sınıflandırma (15. katman) | %96 (rastgele model ve karıştırılmış etiket: ~%11) |
-| Bilginin cevap pozisyonuna taşındığı katmanlar | 15–17 (17. katman attention: 0,55 geri kazanım) |
-| Deney 2: düşünme modu açıkken genel doğruluk | %95 (doğrudan cevapta %50–61); farklı birim adında %80 (doğrudan %7–10) |
-| Deney 2: boyutu M, L, T, I üsleriyle açıkça yazdırma | %21–24 doğru |
-| Deney 3: sadece 8 boyutlu boyut alt uzayını "uzunluk" yapmak (m + kg → m + km yönünde) | %74 geri kazanım, 5. katman (rastgele alt uzay: %0) |
-| Deney 3: boyut alt uzayı kg'de kalıp geri kalan km'den gelince | %61 geri kazanım (bilgi bu alt uzayın dışında da var) |
-| Ölçek: sembol etkisi / boyut etkisi (regresyon) | 1.7B: 2,71 / 4,06 · 4B: 1,03 / 12,56 (sembol etkisi anlamlı değil) |
-| Ölçek: m + km doğruluğu (0.6B / 1.7B / 4B) | %9 / %38 / %67 |
-| Ölçek: probe en iyi doğruluk (0.6B / 1.7B / 4B) | %97 / %96 / %99 |
-| Deney 4: tek sembollü birimlerde doğruluk (doğrudan / düşünme / probe kontrolcüsü) | %57 / %92 / %99 (probe: metin üretmeden, tek ileri geçiş; düşünme ~530 token) |
-| Deney 4: tüm sorular (doğrudan / düşünme / hibrit) | %61 / %95 / %98 |
+| ![F2](results/ana_deney/F2_regression_coefficients.png) | ![F3](results/ana_deney/F3_probe_by_layer.png) |
+| Karar: boyut ve sembol etkisi | Probe: boyut bilgisi her katmanda |
+| ![F5](results/ana_deney/F5_transfer_curves.png) | ![E1](results/deney3/E1_dimension_vs_identity.png) |
+| Bilginin cevaba taşınması (patching) | Boyut alt uzayına müdahale |
+| ![S2](results/olcek/S2_regression_by_size.png) | ![P1](results/deney4/P1_checker_by_group.png) |
+| Ölçek: sembol etkisi kayboluyor | Öneri: probe kontrolcüsü |
 
-Özet: Model birimlerin boyutunu içeride neredeyse hatasız kodluyor, ama "aynı boyutta mı?" kararında sembol örtüşmesine de güçlü biçimde dayanıyor. Düşünme modu açıldığında aynı sorularda doğruluk %95'e çıkıyor; yani sorun bilginin yokluğu değil, doğrudan cevapta kullanılmaması.
+## Sınırlılıklar
 
-Deney 2 notu: "Önce boyutları yaz" koşulunda (K2) cevapların 188/210'u metinden okunamadı ve logit'ten zorla alındı; bu koşul her soruya "evet" demeye kaydığı için (farklı boyutta %30) güvenilir sayılmamalı. Düşünme modunda zorla alınan cevap 11/210.
+- Activation patching sadece modelin doğru cevapladığı 64 çiftte yapıldı. Mekanizma bulguları modelin başarılı olduğu durumları anlatıyor.
+- Boyut bilgisi tek bir doğrusal alt uzayda değil, yedekli olarak tutuluyor (Deney 3, kimlik takası %61).
+- Probe kontrolcüsü bileşik birimlere tutarlı biçimde genellenmiyor (N·m %100, J/s %22, W·s %0). Bu yüzden bileşik birimler kapsam dışında tutuldu.
+- Deney 2'deki "önce boyutları yaz" koşulunda (K2) cevapların 188/210'u metinden okunamadı. Bu koşul güvenilir sayılmamalı.
+- Tüm sonuçlar tek bir soru şablonu ailesi ve `SEED = 0` ile üretildi.
 
 ## Klasör yapısı
 
 ```
 data/
-  units.csv                     62 birim ve (M, L, T, I) boyut üsleri
-  fewshot_prompt.txt            kullanılan prompt'un tam metni
+  units.csv                 62 birim ve (M, L, T, I) boyut üsleri
+  fewshot_prompt.txt        kullanılan prompt'un tam metni
+notebooks/                  tüm deneyler (Colab'da çalışır)
 presentation/
-  sunum.pdf                     ders sunumu (11 slayt)
-notebooks/
-  MYZ310E_boyut_temsili.ipynb   Ana deney: davranış, regresyon, probe, activation patching
-  MYZ310E_kontrol.ipynb         Kontrol: iki soru kalıbı × iki seed
-  MYZ310E_deney2_dusunme.ipynb  Deney 2: düşünme modu ve boyutu doğrudan sorma
-  MYZ310E_deney3_boyut_alt_uzayi.ipynb  Deney 3: boyut alt uzayına nedensel müdahale
-  MYZ310E_ana_deney_0.6B.ipynb / _4B.ipynb  ana deneyin farklı model boyutlarıyla tekrarı
-  MYZ310E_deney4_probe_kontrolcusu.ipynb  Deney 4: iç temsili okuyan birim kontrolcüsü (geliştirme önerisi)
+  sunum.pdf                 8 Aralık ders sunumu
 results/
-  ana_deney/                    F1–F6 figürleri, CSV'ler, summary.json
-  kontrol_deneyi/               C1–C2 figürleri, CSV, control_summary.json
-  ek_analiz/                    F7: SI öneki ve farklı birim adı ayrımı
-  deney2/                       D1–D2 figürleri, model metinleri, deney2_summary.json
-  deney3/                       E1–E2 figürleri, katman bazında sonuçlar, deney3_summary.json
-  olcek/                        0.6B ve 4B sonuçları, S1–S2 karşılaştırma figürleri, olcek_ozet.csv
-  deney4/                       P1–P2 figürleri, soru bazında sonuçlar, deney4_summary.json
+  ana_deney/                F1–F6, davranış ve patching CSV'leri, summary.json
+  kontrol_deneyi/           C1–C2, control_summary.json
+  ek_analiz/                F7
+  deney2/                   D1–D2, model metinleri, deney2_summary.json
+  deney3/                   E1–E2, katman bazında sonuçlar
+  olcek/                    0.6B ve 4B sonuçları, S1–S2, olcek_ozet.csv
+  deney4/                   P1–P2, soru bazında sonuçlar
 scripts/
-  onek_analizi.py               F7'yi behavior.csv'den yeniden üretir (GPU gerekmez)
+  onek_analizi.py           F7'yi behavior.csv'den yeniden üretir (GPU gerekmez)
 ```
 
 ## Çalıştırma
 
 1. Notebook'u Google Colab'da aç.
-2. Çalışma zamanı türünü GPU yap (T4 yeterli, L4 daha hızlı).
-3. Tümünü çalıştır. Gerekli paketleri notebook kendisi kurar; model Hugging Face'ten hesapsız iner.
+2. Çalışma zamanı türünü GPU yap. L4 önerilir, 4B notebook'ları için gerekli.
+3. Tümünü çalıştır. Paketleri notebook kendisi kurar, model Hugging Face'ten hesapsız iner. Sonuçlar sonda zip olarak iner.
 
-| Notebook | Süre (T4, yaklaşık) | Çıktı |
-|---|---|---|
-| Ana deney | 30 dk | `results.zip` |
-| Kontrol | 5 dk | `kontrol.zip` |
-| Deney 2 | 30 dk | `deney2.zip` |
+| Notebook | Süre (L4, yaklaşık) |
+|---|---|
+| Ana deney (1.7B) | 20 dk |
+| Kontrol | 5 dk |
+| Deney 2 | 30 dk |
+| Deney 3 | 10–15 dk |
+| Ana deney 0.6B / 4B | 15 / 40 dk |
+| Deney 4 | 5 dk |
 
-Sonuçlar `SEED = 0` ile üretildi. Yerelde CPU'da kod testi için `MYZ_TEST=1` ortam değişkeni küçük, rastgele ağırlıklı bir Qwen3 modeline geçer; sayısal sonuçlar o modda anlamsızdır.
-
-`F7` için:
+Deney 4, Deney 2'nin sorularını bu repodan (`results/deney2/deney2_questions.csv`) okur. Yerelde CPU'da kod testi için `MYZ_TEST=1` ortam değişkeni küçük, rastgele ağırlıklı bir Qwen3 modeline geçer. Bu modda sayısal sonuçlar anlamsızdır.
 
 ```
 pip install -r requirements.txt
@@ -80,12 +91,13 @@ python scripts/onek_analizi.py results/ana_deney/behavior.csv results/ek_analiz
 
 ## Yöntem kısaca
 
-- **Model:** Qwen/Qwen3-1.7B, eğitim yapılmadan.
+- **Model:** Qwen3-1.7B (ölçek için 0.6B ve 4B), eğitim ya da ince ayar yapılmadan.
 - **Ölçüm:** Few-shot prompt sonunda logit(" Yes") − logit(" No"). Few-shot'taki birimler (A, mA, K, mol, C) test kümesinde yok.
 - **Veri:** 62 birim (34 tek sembol, 28 türetilmiş), 6 kategori × 160 soru. Doğru cevap birimlerin (M, L, T, I) üs vektörlerinden hesaplanır.
-- **Probe:** İkinci birimin token'ında, her katmanda 9 sınıflı doğrusal sınıflandırıcı; birim-dışarıda-bırak doğrulaması, dengeli sınıf ağırlıkları.
-- **Activation patching:** Temiz (m + km) ve bozuk (m + kg) prompt arasında tek bir (katman, pozisyon) aktivasyonu aktarılır; normalize geri kazanım raporlanır.
-- **Güven aralıkları:** Birim çifti bazında küme bootstrap, %95.
+- **Probe:** Birimin token'ında, her katmanda 9 sınıflı doğrusal sınıflandırıcı. Birim-dışarıda-bırak doğrulaması, dengeli sınıf ağırlıkları, rastgele model ve karıştırılmış etiket kontrolleri.
+- **Activation patching:** Temiz (m + km) ve bozuk (m + kg) prompt arasında tek bir (katman, pozisyon) aktivasyonu aktarılır, normalize geri kazanım raporlanır.
+- **Alt uzay müdahalesi:** 9 sınıf merkezinin yaydığı 8 boyutlu alt uzay. Müdahale edilen birimler bu alt uzayın hesabına katılmaz.
+- **Güven aralıkları:** Bootstrap, %95.
 
 ## Kaynaklar
 
@@ -100,6 +112,6 @@ python scripts/onek_analizi.py results/ana_deney/behavior.csv results/ek_analiz
 
 ## Not
 
-Kod ve sunum hazırlığında bir yapay zeka asistanından yardım alınmıştır. Deneylerin çalıştırılması ve sonuçların yorumu yazara aittir.
+Kod, analiz ve sunum hazırlığında bir yapay zeka asistanından yardım alınmıştır.
 
 Yusuf Topcu · İTÜ Fizik Mühendisliği
