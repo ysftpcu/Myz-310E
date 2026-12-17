@@ -14,6 +14,15 @@
 4. **Akıl yürütme ve ölçek düzeltiyor:** Düşünme modunda doğruluk %61'den %95'e çıkıyor. 4B modelde sembolün etkisi istatistiksel olarak kayboluyor.
 5. **Öneri:** Modelin iç temsilini okuyan bir birim kontrolcüsü. Tek sembollü birimlerde %99 doğru, metin üretmiyor. Üç model boyutunda da çalışıyor, görevi yapamayan 0.6B'de bile %96.
 
+## Katkılar ve etkisi
+
+1. **Bilgi ile karar arasındaki farkın ölçülmesi.** Birim karşılaştırmasında boyut bilgisinin modelin içinde olduğu, ama doğrudan cevapta kullanılmadığı üç model boyutunda gösterildi (probe %96–99; aynı boyutlu tek sembollü birimlerde doğrudan cevap 0.6B %13, 1.7B %51, 4B %70).
+2. **Karşıt örnekli veri tasarımı.** Boyut eşitliği ile sembol örtüşmesi veride birbirinden ayrıldı. Böylece "model neye bakıyor?" sorusu sayısal olarak cevaplanabildi (1.7B'de sembol etkisi boyut etkisinin ~2/3'ü, 4B'de anlamsız).
+3. **Mekanizma ve nedensellik.** Boyut bilgisinin cevaba 15–17. katmanlarda, ağırlıklı olarak attention ile taşındığı ve kararı nedensel olarak etkilediği gösterildi. Birim kimliğinden ayrılmış bir boyut alt uzayını değiştirmek cevabı %74 çeviriyor, rastgele alt uzay %0.
+4. **Bir güvenlik aracı önerisi.** Modelin iç temsilinden boyut okuyan bir kontrolcü, tek sembollü birimlerde %96–99 doğru (üç model boyutunda), metin üretmeden tek ileri geçişle çalışıyor. Düşünme modu aynı sorularda %92 doğru ve soru başına ~530 token üretiyor.
+
+**Etkisi:** Küçük dil modellerinin fizik problemlerinde birim kontrolüne doğrudan güvenilmemeli. Daha güvenilir kontrol için ya model akıl yürütmeye zorlanmalı ya da modelin içindeki bilgi doğrudan okunmalı. İkincisi hem daha doğru hem çok daha ucuz. Model büyüdükçe doğrudan cevap iyileşiyor ama 4B'de bile kontrolcünün gerisinde kalıyor. Yöntem, modelin "bildiği ama kullanmadığı" bilgiyi bulup kullanılır hale getirmenin genel bir örneği.
+
 ## Deneyler
 
 | Deney | Soru | Ana sonuç | Notebook | Sonuçlar |
