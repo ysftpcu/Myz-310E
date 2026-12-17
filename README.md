@@ -12,7 +12,7 @@
 2. **Ama doğrudan cevapta kullanılmıyor:** Karar sembol benzerliğine neredeyse boyut kadar bakıyor. Aynı boyutta ama adı farklı birimlerde (s + h, J + eV) doğruluk %12.
 3. **Kullanıldığında karar ona dayanıyor:** Bilgi 15–17. katmanlarda cevaba taşınıyor. Sadece boyut alt uzayını değiştirmek cevabı %74 çeviriyor, aynı boyutta rastgele bir alt uzay %0.
 4. **Akıl yürütme ve ölçek düzeltiyor:** Düşünme modunda doğruluk %61'den %95'e çıkıyor. 4B modelde sembolün etkisi istatistiksel olarak kayboluyor.
-5. **Öneri:** Modelin iç temsilini okuyan bir birim kontrolcüsü. Tek sembollü birimlerde %99 doğru, metin üretmiyor.
+5. **Öneri:** Modelin iç temsilini okuyan bir birim kontrolcüsü. Tek sembollü birimlerde %99 doğru, metin üretmiyor. Üç model boyutunda da çalışıyor, görevi yapamayan 0.6B'de bile %96.
 
 ## Deneyler
 
@@ -25,7 +25,7 @@
 | Deney 3 | Kararı boyut mu çeviriyor, birimin kimliği mi? | Boyut alt uzayı takası %74 (rastgele %0). Bilgi bu alt uzayın dışında da var (kimlik takası %61). | `MYZ310E_deney3_boyut_alt_uzayi.ipynb` | `results/deney3` |
 | Ölçek | Model büyüyünce ne değişiyor? | Probe her boyutta %97–99. Sembol / boyut etkisi: 1.7B 2,7 / 4,1, 4B 1,0 / 12,6. 0.6B görevi yapamıyor. | `MYZ310E_ana_deney_0.6B.ipynb`, `_4B.ipynb` | `results/olcek` |
 | Deney 4 · öneri | İç temsili okuyan kontrolcü işe yarar mı? | Tek sembollü birimlerde doğrudan %57, düşünme %92, **probe %99**. Hibrit (bileşik birimde düşünme modu): %98. | `MYZ310E_deney4_probe_kontrolcusu.ipynb` | `results/deney4` |
-| Deney 4 · ölçek | Kontrolcü başka model boyutlarında da çalışıyor mu? | Henüz çalıştırılmadı | `MYZ310E_deney4_0.6B.ipynb`, `_4B.ipynb` | — |
+| Deney 4 · ölçek | Kontrolcü başka model boyutlarında da çalışıyor mu? | Evet. Tek sembollü birimlerde dengeli doğruluk, doğrudan / probe: 0.6B %56 / %96, 1.7B %74 / %99, 4B %85 / %99. 0.6B soruyu cevaplayamıyor ama iç temsili cevaplıyor. | `MYZ310E_deney4_0.6B.ipynb`, `_4B.ipynb` | `results/deney4_olcek` |
 
 ### Bazı figürler
 
@@ -63,6 +63,7 @@ results/
   deney3/                   E1–E2, katman bazında sonuçlar
   olcek/                    0.6B ve 4B sonuçları, S1–S2, olcek_ozet.csv
   deney4/                   P1–P2, soru bazında sonuçlar
+  deney4_olcek/             0.6B ve 4B'de kontrolcü, P3
 scripts/
   onek_analizi.py           F7'yi behavior.csv'den yeniden üretir (GPU gerekmez)
 ```
