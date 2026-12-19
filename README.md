@@ -78,6 +78,7 @@ results/
   deney4_olcek/             0.6B ve 4B'de kontrolcü, P3
 scripts/
   onek_analizi.py           F7'yi behavior.csv'den yeniden üretir (GPU gerekmez)
+  olcek_figurleri.py        S1, S2 ve P3'ü sonuç dosyalarından yeniden üretir (GPU gerekmez)
 ```
 
 ## Çalıştırma
@@ -101,6 +102,7 @@ Deney 4, Deney 2'nin sorularını bu repodan (`results/deney2/deney2_questions.c
 ```
 pip install -r requirements.txt
 python scripts/onek_analizi.py results/ana_deney/behavior.csv results/ek_analiz
+python scripts/olcek_figurleri.py
 ```
 
 ## Yöntem kısaca
