@@ -96,11 +96,13 @@ def p3(C):
             for xi, vi in zip(x + (j - 0.5) * w, v):
                 ax.text(xi, vi + 0.02, f"{vi:.0%}", ha="center", fontsize=8)
         ax.set_xticks(x); ax.set_xticklabels(list(B)); ax.set_title(title, fontsize=10); ax.set_ylim(0, 1.1)
-    axs[0].set_ylabel("accuracy, single-symbol units"); axs[0].legend(frameon=False, fontsize=8, loc="lower left")
+    axs[0].set_ylabel("accuracy, single-symbol units")
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, fontsize=8, ncol=2, loc="lower center")
     n = B["Qwen3-1.7B"]["probe_ok"]
     fig.suptitle(f"P3. The probe checker works at every model size (n = {n['n_same']} + {n['n_diff']} questions)",
                  fontweight="bold", fontsize=11)
-    fig.tight_layout(); fig.savefig(R("deney4_olcek", "P3_checker_by_size.png")); plt.close(fig)
+    fig.tight_layout(rect=(0, 0.06, 1, 1)); fig.savefig(R("deney4_olcek", "P3_checker_by_size.png")); plt.close(fig)
 
 
 if __name__ == "__main__":
