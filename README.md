@@ -12,7 +12,7 @@
 2. **Ama doğrudan cevapta kullanılmıyor:** Karar sembol benzerliğine neredeyse boyut kadar bakıyor. Aynı boyutta ama adı farklı birimlerde (s + h, J + eV) doğruluk %12.
 3. **Kullanıldığında karar ona dayanıyor:** Bilgi 15–17. katmanlarda cevaba taşınıyor. Sadece boyut alt uzayını değiştirmek cevabı %74 çeviriyor, aynı boyutta rastgele bir alt uzay %0.
 4. **Akıl yürütme ve ölçek düzeltiyor:** Düşünme modunda doğruluk %61'den %95'e çıkıyor. 4B modelde sembolün etkisi istatistiksel olarak kayboluyor.
-5. **Öneri:** Modelin iç temsilini okuyan bir birim kontrolcüsü. Tek sembollü birimlerde %99 doğru, metin üretmiyor. Üç model boyutunda da çalışıyor, görevi yapamayan 0.6B'de bile %96.
+5. **Öneri:** Modelin iç temsilini okuyan bir birim kontrolcüsü. Tek sembollü birimlerde %99 doğru, metin üretmiyor. Üç model boyutunda da çalışıyor, görevi yapamayan 0.6B'de bile %96. Bileşik birimlerde sembolleri ayrı ayrı okuyup birleştiren sürüm alışılmadık eşitliklerde %90 doğru ve hatalı bir eşitliği hiç kabul etmiyor.
 
 ## Katkılar ve etkisi
 
@@ -35,7 +35,7 @@
 | Ölçek | Model büyüyünce ne değişiyor? | Probe her boyutta %97–99. Sembol / boyut etkisi: 1.7B 2,7 / 4,1, 4B 1,0 / 12,6. 0.6B görevi yapamıyor. | `MYZ310E_ana_deney_0.6B.ipynb`, `_4B.ipynb` | `results/olcek` |
 | Deney 4 · öneri | İç temsili okuyan kontrolcü işe yarar mı? | Tek sembollü birimlerde doğrudan %57, düşünme %92, **probe %99**. Hibrit (bileşik birimde düşünme modu): %98. | `MYZ310E_deney4_probe_kontrolcusu.ipynb` | `results/deney4` |
 | Deney 4 · ölçek | Kontrolcü başka model boyutlarında da çalışıyor mu? | Evet. Tek sembollü birimlerde dengeli doğruluk, doğrudan / probe: 0.6B %56 / %96, 1.7B %74 / %99, 4B %85 / %99. 0.6B soruyu cevaplayamıyor ama iç temsili cevaplıyor. | `MYZ310E_deney4_0.6B.ipynb`, `_4B.ipynb` | `results/deney4_olcek` |
-| Deney 5 | Bileşik birimler ve alışılmadık eşitlikler (N ile J·mol/mol·m, J ile kg·m²·Hz², s ile J/W) nasıl çözülür? | Henüz çalıştırılmadı. İki çözüm deneniyor: sembolleri ayrı ayrı içeriden okuyup birleştirmek (A) ve cevabı son token'dan okumak (B). | `MYZ310E_deney5_bilesik_ve_alakasiz.ipynb` | — |
+| Deney 5 | Bileşik birimler ve alışılmadık eşitlikler (N ile J·mol/mol·m, J ile kg·m²·Hz², s ile J/W) nasıl çözülür? | Sembolleri ayrı ayrı içeriden okuyup üsleri toplamak (A): alışılmadık eşitliklerde %90 (doğrudan %35, düşünme %85), yanlış "Evet" hiç yok. Son token'dan okuyan probe (B) %40, modelin önyargısını öğreniyor. A + düşünme modu kademeli: Deney 2'de %97, yarı token. | `MYZ310E_deney5_bilesik_ve_alakasiz.ipynb` | `results/deney5` |
 
 ### Bazı figürler
 
@@ -47,14 +47,14 @@
 | Bilginin cevaba taşınması (patching) | Boyut alt uzayına müdahale |
 | ![S2](results/olcek/S2_regression_by_size.png) | ![P1](results/deney4/P1_checker_by_group.png) |
 | Ölçek: sembol etkisi kayboluyor | Öneri: probe kontrolcüsü |
-| ![P3](results/deney4_olcek/P3_checker_by_size.png) | |
-| Kontrolcü her model boyutunda | |
+| ![P3](results/deney4_olcek/P3_checker_by_size.png) | ![U1](results/deney5/U1_composite_and_unusual.png) |
+| Kontrolcü her model boyutunda | Bileşik birimler ve alışılmadık eşitlikler |
 
 ## Sınırlılıklar
 
 - Activation patching sadece modelin doğru cevapladığı 64 çiftte yapıldı. Mekanizma bulguları modelin başarılı olduğu durumları anlatıyor.
 - Boyut bilgisi tek bir doğrusal alt uzayda değil, yedekli olarak tutuluyor (Deney 3, kimlik takası %61).
-- Probe kontrolcüsü bileşik birimlere tutarlı biçimde genellenmiyor (N·m %100, J/s %22, W·s %0). Bu yüzden bileşik birimler kapsam dışında tutuldu.
+- Probe kontrolcüsü bileşik birimlere tutarlı biçimde genellenmiyor (N·m %100, J/s %22, W·s %0). Deney 5'teki ayrıştırma yöntemi (A) bunu kısmen çözüyor, ama aynı sembolü farklı konumlarda farklı okuyabiliyor: özdeş bileşik çiftlerde (N·m ile N·m) bile %83. Kademeli kullanım kuralı sonuçlara bakılarak seçildi.
 - Deney 2'deki "önce boyutları yaz" koşulunda (K2) cevapların 188/210'u metinden okunamadı. Bu koşul güvenilir sayılmamalı.
 - Tüm sonuçlar tek bir soru şablonu ailesi ve `SEED = 0` ile üretildi.
 
@@ -76,6 +76,7 @@ results/
   olcek/                    0.6B ve 4B sonuçları, S1–S2, olcek_ozet.csv
   deney4/                   P1–P2, soru bazında sonuçlar
   deney4_olcek/             0.6B ve 4B'de kontrolcü, P3
+  deney5/                   U1–U2, bileşik ve alışılmadık eşitlik sonuçları
 scripts/
   onek_analizi.py           F7'yi behavior.csv'den yeniden üretir (GPU gerekmez)
   olcek_figurleri.py        S1, S2 ve P3'ü sonuç dosyalarından yeniden üretir (GPU gerekmez)
@@ -95,7 +96,7 @@ scripts/
 | Deney 3 | 10–15 dk |
 | Ana deney 0.6B / 4B | 15 / 40 dk |
 | Deney 4 | 5 dk |
-| Deney 5 | 15–20 dk |
+| Deney 5 | 10 dk |
 
 Deney 4, Deney 2'nin sorularını bu repodan (`results/deney2/deney2_questions.csv`) okur. Yerelde CPU'da kod testi için `MYZ_TEST=1` ortam değişkeni küçük, rastgele ağırlıklı bir Qwen3 modeline geçer. Bu modda sayısal sonuçlar anlamsızdır.
 
