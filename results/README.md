@@ -47,3 +47,19 @@ Deney 4 ve Deney 5 bu dosyadaki soruları kullanır.
 ## deney4_olcek/ (MYZ310E_deney4_0.6B / _4B.ipynb)
 
 Kontrolcünün 0.6B ve 4B'deki sonuçları. P3 üç modeli karşılaştırır.
+
+## deney5/ (MYZ310E_deney5_bilesik_ve_alakasiz.ipynb)
+
+Qwen3-1.7B, 8,6 dk (L4). 258 soru: Deney 2'nin 210 sorusu ve 48 alışılmadık eşitlik (28 Evet, 20 Hayır).
+
+| Dosya | İçerik |
+|---|---|
+| `deney5_questions.csv` | Soru başına doğrudan cevap, düşünme modu, Çözüm A ve Çözüm B'nin doğru/yanlış sonucu. `set` = `deney2` / `absurd`, `A_cover` birimin bütün sembollerinin probe sınıflarında olup olmadığını, `K3_think_tokens` düşünme uzunluğunu gösterir. |
+| `deney5_thinking_texts.jsonl` | Alışılmadık eşitliklerde modelin düşünme metinleri |
+| `deney5_summary.json` | Probe ayarları, katman taraması, grup bazında doğruluk ve %95 güven aralıkları |
+| `U1` | Gruplara göre dört yöntemin doğruluğu |
+| `U2` | 48 alışılmadık eşitliğin her biri, yöntem yöntem |
+
+- **Çözüm A** (birimi sembollere ayır, her sembolün boyut sınıfını 10. katmandan oku, üsleri topla): sembol probe'u hiç görmediği birimlerde %97 (43 birim, 12 sınıf, mol ve K dahil). Alışılmadık eşitliklerde %90, Deney 2 sorularında %84. Bütün hataları aynı boyutlu çiftlerde "Hayır" demesi: 80 farklı boyutlu çiftin hepsini doğru buldu, yanlış bir "Evet" hiç vermedi.
+- **Çözüm B** (cevabı son token'dan okuyan ikili probe, 22. katman, çapraz doğrulama %93): alışılmadık eşitliklerde %40, aynı boyutlu olanlarda %14. Modelin kendi önyargılı kararını öğreniyor, boyutu değil.
+- **Kademeli kullanım** (A "Evet" derse kabul et, "Hayır" derse düşünme moduna sor): Deney 2'de %97 ve soru başına 254 token, alışılmadık eşitliklerde %94 ve 300 token. Düşünme modu tek başına %95 / %85 ve ~540 token. Bu kural sonuçlara bakılarak tanımlandı, yeni sorularda doğrulanması gerekiyor.
