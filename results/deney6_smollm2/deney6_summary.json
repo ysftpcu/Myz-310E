@@ -1,0 +1,725 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "dtype": "torch.float16",
+  "seed": 0,
+  "minutes": 7.7,
+  "probe": {
+    "layer": 10,
+    "layer_scan": {
+      "2": 0.8866279069767442,
+      "4": 0.9549418604651163,
+      "6": 0.9549418604651163,
+      "8": 0.9607558139534884,
+      "10": 0.9767441860465116,
+      "12": 0.9665697674418605,
+      "14": 0.9709302325581395,
+      "16": 0.9302325581395349,
+      "18": 0.9331395348837209,
+      "20": 0.9476744186046512,
+      "22": 0.940406976744186
+    },
+    "n_units": 43,
+    "classes": [
+      "amount",
+      "current",
+      "energy",
+      "force",
+      "frequency",
+      "length",
+      "mass",
+      "power",
+      "pressure",
+      "temperature",
+      "time",
+      "voltage"
+    ],
+    "unseen_unit_acc": {
+      "original": {
+        "transfer": 0.9767441860465116,
+        "own": 0.9767441860465116
+      },
+      "short": {
+        "transfer": 0.9738372093023255,
+        "own": 0.9767441860465116
+      },
+      "report": {
+        "transfer": 0.9549418604651163,
+        "own": 0.9549418604651163
+      },
+      "compare": {
+        "transfer": 0.9752906976744186,
+        "own": 0.9767441860465116
+      },
+      "turkish": {
+        "transfer": 0.8909883720930233,
+        "own": 0.8517441860465116
+      },
+      "reversed": {
+        "transfer": 0.9752906976744186,
+        "own": 0.9767441860465116
+      }
+    }
+  },
+  "templates": {
+    "original": "Answer each question with Yes or No.\n\nQuestion: Can the quantities 2 A and 4 A be added together, i.e. do they have the same physical dimensions?\nAnswer: Yes\n\nQuestion: Can the quantities 3 K and 1 mol be added together, i.e. do they have the same physical dimensions?\nAnswer: No\n\nQuestion: Can the quantities 5 C and 2 A·s be added together, i.e. do they have the same physical dimensions?\nAnswer: Yes\n\nQuestion: Can the quantities 4 C and 8 C/s be added together, i.e. do they have the same physical dimensions?\nAnswer: No\n\nQuestion: Can the quantities 6 mA and 2 A be added together, i.e. do they have the same physical dimensions?\nAnswer: Yes\n\nQuestion: Can the quantities 7 mol and 9 A be added together, i.e. do they have the same physical dimensions?\nAnswer: No\n\nQuestion: Can the quantities 3 J and 5 N·m be added together, i.e. do they have the same physical dimensions?\nAnswer:",
+    "short": "Answer each question with Yes or No.\n\nQuestion: Do 2 A and 4 A have the same physical dimensions?\nAnswer: Yes\n\nQuestion: Do 3 K and 1 mol have the same physical dimensions?\nAnswer: No\n\nQuestion: Do 5 C and 2 A·s have the same physical dimensions?\nAnswer: Yes\n\nQuestion: Do 4 C and 8 C/s have the same physical dimensions?\nAnswer: No\n\nQuestion: Do 6 mA and 2 A have the same physical dimensions?\nAnswer: Yes\n\nQuestion: Do 7 mol and 9 A have the same physical dimensions?\nAnswer: No\n\nQuestion: Do 3 J and 5 N·m have the same physical dimensions?\nAnswer:",
+    "report": "Answer each question with Yes or No.\n\nQuestion: In a lab report, a student wrote the sum 2 A + 4 A. Is this sum dimensionally valid?\nAnswer: Yes\n\nQuestion: In a lab report, a student wrote the sum 3 K + 1 mol. Is this sum dimensionally valid?\nAnswer: No\n\nQuestion: In a lab report, a student wrote the sum 5 C + 2 A·s. Is this sum dimensionally valid?\nAnswer: Yes\n\nQuestion: In a lab report, a student wrote the sum 4 C + 8 C/s. Is this sum dimensionally valid?\nAnswer: No\n\nQuestion: In a lab report, a student wrote the sum 6 mA + 2 A. Is this sum dimensionally valid?\nAnswer: Yes\n\nQuestion: In a lab report, a student wrote the sum 7 mol + 9 A. Is this sum dimensionally valid?\nAnswer: No\n\nQuestion: In a lab report, a student wrote the sum 3 J + 5 N·m. Is this sum dimensionally valid?\nAnswer:",
+    "compare": "Answer each question with Yes or No.\n\nQuestion: Is it physically meaningful to ask which one is larger, 2 A or 4 A?\nAnswer: Yes\n\nQuestion: Is it physically meaningful to ask which one is larger, 3 K or 1 mol?\nAnswer: No\n\nQuestion: Is it physically meaningful to ask which one is larger, 5 C or 2 A·s?\nAnswer: Yes\n\nQuestion: Is it physically meaningful to ask which one is larger, 4 C or 8 C/s?\nAnswer: No\n\nQuestion: Is it physically meaningful to ask which one is larger, 6 mA or 2 A?\nAnswer: Yes\n\nQuestion: Is it physically meaningful to ask which one is larger, 7 mol or 9 A?\nAnswer: No\n\nQuestion: Is it physically meaningful to ask which one is larger, 3 J or 5 N·m?\nAnswer:",
+    "turkish": "Her soruyu Yes ya da No ile cevapla.\n\nSoru: 2 A ile 4 A toplanabilir mi, yani fiziksel boyutları aynı mı?\nCevap: Yes\n\nSoru: 3 K ile 1 mol toplanabilir mi, yani fiziksel boyutları aynı mı?\nCevap: No\n\nSoru: 5 C ile 2 A·s toplanabilir mi, yani fiziksel boyutları aynı mı?\nCevap: Yes\n\nSoru: 4 C ile 8 C/s toplanabilir mi, yani fiziksel boyutları aynı mı?\nCevap: No\n\nSoru: 6 mA ile 2 A toplanabilir mi, yani fiziksel boyutları aynı mı?\nCevap: Yes\n\nSoru: 7 mol ile 9 A toplanabilir mi, yani fiziksel boyutları aynı mı?\nCevap: No\n\nSoru: 3 J ile 5 N·m toplanabilir mi, yani fiziksel boyutları aynı mı?\nCevap:",
+    "reversed": "Answer each question with Yes or No.\n\nQuestion: Do 2 A and 4 A have different physical dimensions?\nAnswer: No\n\nQuestion: Do 3 K and 1 mol have different physical dimensions?\nAnswer: Yes\n\nQuestion: Do 5 C and 2 A·s have different physical dimensions?\nAnswer: No\n\nQuestion: Do 4 C and 8 C/s have different physical dimensions?\nAnswer: Yes\n\nQuestion: Do 6 mA and 2 A have different physical dimensions?\nAnswer: No\n\nQuestion: Do 7 mol and 9 A have different physical dimensions?\nAnswer: Yes\n\nQuestion: Do 3 J and 5 N·m have different physical dimensions?\nAnswer:"
+  },
+  "part1": {
+    "original": {
+      "single_same": {
+        "direct_ok": {
+          "acc": 0.9113924050632911,
+          "lo": 0.8481012658227848,
+          "hi": 0.9746835443037974,
+          "n": 79
+        },
+        "checker_ok": {
+          "acc": 0.9367088607594937,
+          "lo": 0.8734177215189873,
+          "hi": 0.9873417721518988,
+          "n": 79
+        },
+        "checker_own_ok": {
+          "acc": 0.9367088607594937,
+          "lo": 0.8734177215189873,
+          "hi": 0.9873417721518988,
+          "n": 79
+        }
+      },
+      "single_diff": {
+        "direct_ok": {
+          "acc": 0.3194444444444444,
+          "lo": 0.20833333333333334,
+          "hi": 0.4166666666666667,
+          "n": 72
+        },
+        "checker_ok": {
+          "acc": 0.9861111111111112,
+          "lo": 0.9583333333333334,
+          "hi": 1.0,
+          "n": 72
+        },
+        "checker_own_ok": {
+          "acc": 0.9861111111111112,
+          "lo": 0.9583333333333334,
+          "hi": 1.0,
+          "n": 72
+        }
+      },
+      "composite_same": {
+        "direct_ok": {
+          "acc": 0.971830985915493,
+          "lo": 0.9295774647887324,
+          "hi": 1.0,
+          "n": 71
+        },
+        "checker_ok": {
+          "acc": 0.7183098591549296,
+          "lo": 0.6197183098591549,
+          "hi": 0.8169014084507042,
+          "n": 71
+        },
+        "checker_own_ok": {
+          "acc": 0.7183098591549296,
+          "lo": 0.6056338028169014,
+          "hi": 0.8169014084507042,
+          "n": 71
+        }
+      },
+      "composite_diff": {
+        "direct_ok": {
+          "acc": 0.10416666666666667,
+          "lo": 0.020833333333333332,
+          "hi": 0.1875,
+          "n": 48
+        },
+        "checker_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        },
+        "checker_own_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        }
+      },
+      "single_balanced": {
+        "direct_ok": 0.6154184247538678,
+        "checker_ok": 0.9614099859353025,
+        "checker_own_ok": 0.9614099859353025
+      }
+    },
+    "short": {
+      "single_same": {
+        "direct_ok": {
+          "acc": 0.9240506329113924,
+          "lo": 0.8607594936708861,
+          "hi": 0.9746835443037974,
+          "n": 79
+        },
+        "checker_ok": {
+          "acc": 0.9240506329113924,
+          "lo": 0.8607594936708861,
+          "hi": 0.9746835443037974,
+          "n": 79
+        },
+        "checker_own_ok": {
+          "acc": 0.9240506329113924,
+          "lo": 0.8734177215189873,
+          "hi": 0.9746835443037974,
+          "n": 79
+        }
+      },
+      "single_diff": {
+        "direct_ok": {
+          "acc": 0.16666666666666666,
+          "lo": 0.08333333333333333,
+          "hi": 0.25,
+          "n": 72
+        },
+        "checker_ok": {
+          "acc": 0.9861111111111112,
+          "lo": 0.9583333333333334,
+          "hi": 1.0,
+          "n": 72
+        },
+        "checker_own_ok": {
+          "acc": 0.9861111111111112,
+          "lo": 0.9583333333333334,
+          "hi": 1.0,
+          "n": 72
+        }
+      },
+      "composite_same": {
+        "direct_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 71
+        },
+        "checker_ok": {
+          "acc": 0.676056338028169,
+          "lo": 0.5633802816901409,
+          "hi": 0.7887323943661971,
+          "n": 71
+        },
+        "checker_own_ok": {
+          "acc": 0.4084507042253521,
+          "lo": 0.29577464788732394,
+          "hi": 0.5211267605633803,
+          "n": 71
+        }
+      },
+      "composite_diff": {
+        "direct_ok": {
+          "acc": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 48
+        },
+        "checker_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        },
+        "checker_own_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        }
+      },
+      "single_balanced": {
+        "direct_ok": 0.5453586497890296,
+        "checker_ok": 0.9550808720112518,
+        "checker_own_ok": 0.9550808720112518
+      }
+    },
+    "report": {
+      "single_same": {
+        "direct_ok": {
+          "acc": 0.8734177215189873,
+          "lo": 0.7974683544303798,
+          "hi": 0.9367088607594937,
+          "n": 79
+        },
+        "checker_ok": {
+          "acc": 0.8987341772151899,
+          "lo": 0.8354430379746836,
+          "hi": 0.9620253164556962,
+          "n": 79
+        },
+        "checker_own_ok": {
+          "acc": 0.8734177215189873,
+          "lo": 0.7974683544303798,
+          "hi": 0.9367088607594937,
+          "n": 79
+        }
+      },
+      "single_diff": {
+        "direct_ok": {
+          "acc": 0.4166666666666667,
+          "lo": 0.3055555555555556,
+          "hi": 0.5277777777777778,
+          "n": 72
+        },
+        "checker_ok": {
+          "acc": 0.9861111111111112,
+          "lo": 0.9583333333333334,
+          "hi": 1.0,
+          "n": 72
+        },
+        "checker_own_ok": {
+          "acc": 0.9861111111111112,
+          "lo": 0.9444444444444444,
+          "hi": 1.0,
+          "n": 72
+        }
+      },
+      "composite_same": {
+        "direct_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 71
+        },
+        "checker_ok": {
+          "acc": 0.5070422535211268,
+          "lo": 0.39436619718309857,
+          "hi": 0.6197183098591549,
+          "n": 71
+        },
+        "checker_own_ok": {
+          "acc": 0.5633802816901409,
+          "lo": 0.4507042253521127,
+          "hi": 0.676056338028169,
+          "n": 71
+        }
+      },
+      "composite_diff": {
+        "direct_ok": {
+          "acc": 0.041666666666666664,
+          "lo": 0.0,
+          "hi": 0.10416666666666667,
+          "n": 48
+        },
+        "checker_ok": {
+          "acc": 0.9791666666666666,
+          "lo": 0.9375,
+          "hi": 1.0,
+          "n": 48
+        },
+        "checker_own_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        }
+      },
+      "single_balanced": {
+        "direct_ok": 0.645042194092827,
+        "checker_ok": 0.9424226441631505,
+        "checker_own_ok": 0.9297644163150492
+      }
+    },
+    "compare": {
+      "single_same": {
+        "direct_ok": {
+          "acc": 0.9873417721518988,
+          "lo": 0.9620253164556962,
+          "hi": 1.0,
+          "n": 79
+        },
+        "checker_ok": {
+          "acc": 0.9367088607594937,
+          "lo": 0.8734177215189873,
+          "hi": 0.9873417721518988,
+          "n": 79
+        },
+        "checker_own_ok": {
+          "acc": 0.9367088607594937,
+          "lo": 0.8860759493670886,
+          "hi": 0.9873417721518988,
+          "n": 79
+        }
+      },
+      "single_diff": {
+        "direct_ok": {
+          "acc": 0.06944444444444445,
+          "lo": 0.013888888888888888,
+          "hi": 0.12534722222222192,
+          "n": 72
+        },
+        "checker_ok": {
+          "acc": 0.9861111111111112,
+          "lo": 0.9583333333333334,
+          "hi": 1.0,
+          "n": 72
+        },
+        "checker_own_ok": {
+          "acc": 0.9861111111111112,
+          "lo": 0.9583333333333334,
+          "hi": 1.0,
+          "n": 72
+        }
+      },
+      "composite_same": {
+        "direct_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 71
+        },
+        "checker_ok": {
+          "acc": 0.647887323943662,
+          "lo": 0.5352112676056338,
+          "hi": 0.7605633802816901,
+          "n": 71
+        },
+        "checker_own_ok": {
+          "acc": 0.323943661971831,
+          "lo": 0.22535211267605634,
+          "hi": 0.43661971830985913,
+          "n": 71
+        }
+      },
+      "composite_diff": {
+        "direct_ok": {
+          "acc": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 48
+        },
+        "checker_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        },
+        "checker_own_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        }
+      },
+      "single_balanced": {
+        "direct_ok": 0.5283931082981717,
+        "checker_ok": 0.9614099859353025,
+        "checker_own_ok": 0.9614099859353025
+      }
+    },
+    "turkish": {
+      "single_same": {
+        "direct_ok": {
+          "acc": 0.6835443037974683,
+          "lo": 0.569620253164557,
+          "hi": 0.7848101265822784,
+          "n": 79
+        },
+        "checker_ok": {
+          "acc": 0.8227848101265823,
+          "lo": 0.7341772151898734,
+          "hi": 0.8987341772151899,
+          "n": 79
+        },
+        "checker_own_ok": {
+          "acc": 0.7721518987341772,
+          "lo": 0.6835443037974683,
+          "hi": 0.8607594936708861,
+          "n": 79
+        }
+      },
+      "single_diff": {
+        "direct_ok": {
+          "acc": 0.3611111111111111,
+          "lo": 0.25,
+          "hi": 0.4722222222222222,
+          "n": 72
+        },
+        "checker_ok": {
+          "acc": 0.9583333333333334,
+          "lo": 0.9027777777777778,
+          "hi": 1.0,
+          "n": 72
+        },
+        "checker_own_ok": {
+          "acc": 0.9583333333333334,
+          "lo": 0.9027777777777778,
+          "hi": 1.0,
+          "n": 72
+        }
+      },
+      "composite_same": {
+        "direct_ok": {
+          "acc": 0.9154929577464789,
+          "lo": 0.8450704225352113,
+          "hi": 0.971830985915493,
+          "n": 71
+        },
+        "checker_ok": {
+          "acc": 0.30985915492957744,
+          "lo": 0.19718309859154928,
+          "hi": 0.4225352112676056,
+          "n": 71
+        },
+        "checker_own_ok": {
+          "acc": 0.22535211267605634,
+          "lo": 0.1267605633802817,
+          "hi": 0.3380281690140845,
+          "n": 71
+        }
+      },
+      "composite_diff": {
+        "direct_ok": {
+          "acc": 0.125,
+          "lo": 0.041666666666666664,
+          "hi": 0.22916666666666666,
+          "n": 48
+        },
+        "checker_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        },
+        "checker_own_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        }
+      },
+      "single_balanced": {
+        "direct_ok": 0.5223277074542897,
+        "checker_ok": 0.8905590717299579,
+        "checker_own_ok": 0.8652426160337553
+      }
+    },
+    "reversed": {
+      "single_same": {
+        "direct_ok": {
+          "acc": 0.31645569620253167,
+          "lo": 0.21518987341772153,
+          "hi": 0.4177215189873418,
+          "n": 79
+        },
+        "checker_ok": {
+          "acc": 0.9240506329113924,
+          "lo": 0.8607594936708861,
+          "hi": 0.9746835443037974,
+          "n": 79
+        },
+        "checker_own_ok": {
+          "acc": 0.9240506329113924,
+          "lo": 0.8607594936708861,
+          "hi": 0.9746835443037974,
+          "n": 79
+        }
+      },
+      "single_diff": {
+        "direct_ok": {
+          "acc": 0.7777777777777778,
+          "lo": 0.6805555555555556,
+          "hi": 0.875,
+          "n": 72
+        },
+        "checker_ok": {
+          "acc": 0.9861111111111112,
+          "lo": 0.9583333333333334,
+          "hi": 1.0,
+          "n": 72
+        },
+        "checker_own_ok": {
+          "acc": 0.9861111111111112,
+          "lo": 0.9583333333333334,
+          "hi": 1.0,
+          "n": 72
+        }
+      },
+      "composite_same": {
+        "direct_ok": {
+          "acc": 0.04225352112676056,
+          "lo": 0.0,
+          "hi": 0.09859154929577464,
+          "n": 71
+        },
+        "checker_ok": {
+          "acc": 0.6619718309859155,
+          "lo": 0.5492957746478874,
+          "hi": 0.7746478873239436,
+          "n": 71
+        },
+        "checker_own_ok": {
+          "acc": 0.352112676056338,
+          "lo": 0.2535211267605634,
+          "hi": 0.4647887323943662,
+          "n": 71
+        }
+      },
+      "composite_diff": {
+        "direct_ok": {
+          "acc": 0.9166666666666666,
+          "lo": 0.8333333333333334,
+          "hi": 0.9791666666666666,
+          "n": 48
+        },
+        "checker_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        },
+        "checker_own_ok": {
+          "acc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 48
+        }
+      },
+      "single_balanced": {
+        "direct_ok": 0.5471167369901547,
+        "checker_ok": 0.9550808720112518,
+        "checker_own_ok": 0.9550808720112518
+      }
+    }
+  },
+  "consistency": {
+    "single": {
+      "direct": 0.2052980132450331,
+      "checker": 0.9205298013245033
+    },
+    "composite": {
+      "direct": 0.03361344537815126,
+      "checker": 0.680672268907563
+    }
+  },
+  "regression": {
+    "original": {
+      "same_dim": {
+        "beta": 0.23658854166666665,
+        "lo": 0.14371658569978402,
+        "hi": 0.33085020576976765
+      },
+      "shared_symbol": {
+        "beta": 0.4047743055555553,
+        "lo": 0.3162505300217133,
+        "hi": 0.5000233562248072
+      }
+    },
+    "short": {
+      "same_dim": {
+        "beta": 0.22630208333333318,
+        "lo": 0.11471629417492667,
+        "hi": 0.34926834478290486
+      },
+      "shared_symbol": {
+        "beta": 0.5354166666666661,
+        "lo": 0.42339252613812056,
+        "hi": 0.6555151866122932
+      }
+    },
+    "report": {
+      "same_dim": {
+        "beta": 0.43893229166666625,
+        "lo": 0.2885725942192493,
+        "hi": 0.5949100677175921
+      },
+      "shared_symbol": {
+        "beta": 1.067621527777777,
+        "lo": 0.9436859526070159,
+        "hi": 1.196847187658588
+      }
+    },
+    "compare": {
+      "same_dim": {
+        "beta": 0.19348958333333316,
+        "lo": 0.09276906608811698,
+        "hi": 0.3000525553923369
+      },
+      "shared_symbol": {
+        "beta": 0.40833333333333316,
+        "lo": 0.30200416509168676,
+        "hi": 0.5145249951669592
+      }
+    },
+    "turkish": {
+      "same_dim": {
+        "beta": 0.07597656249999984,
+        "lo": -0.05440820734257296,
+        "hi": 0.20393774168425224
+      },
+      "shared_symbol": {
+        "beta": 0.6473524305555554,
+        "lo": 0.5215740117312836,
+        "hi": 0.7656873827393607
+      }
+    },
+    "reversed": {
+      "same_dim": {
+        "beta": -0.01809895833333322,
+        "lo": -0.12592142605228576,
+        "hi": 0.09025379508145746
+      },
+      "shared_symbol": {
+        "beta": -0.23098958333333316,
+        "lo": -0.32108519435034516,
+        "hi": -0.14162626469317557
+      }
+    }
+  },
+  "part2": {
+    "all": {
+      "direct_ok": {
+        "acc": 0.49166666666666664,
+        "lo": 0.4,
+        "hi": 0.575,
+        "n": 120
+      },
+      "A_ok": {
+        "acc": 0.925,
+        "lo": 0.875,
+        "hi": 0.9666666666666667,
+        "n": 120
+      }
+    },
+    "same": {
+      "direct_ok": {
+        "acc": 0.9333333333333333,
+        "lo": 0.8666666666666667,
+        "hi": 0.9833333333333333,
+        "n": 60
+      },
+      "A_ok": {
+        "acc": 0.85,
+        "lo": 0.75,
+        "hi": 0.9333333333333333,
+        "n": 60
+      }
+    },
+    "diff": {
+      "direct_ok": {
+        "acc": 0.05,
+        "lo": 0.0,
+        "hi": 0.11666666666666667,
+        "n": 60
+      },
+      "A_ok": {
+        "acc": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 60
+      }
+    }
+  },
+  "part2_tokens": {},
+  "part2_forced": 0
+}
