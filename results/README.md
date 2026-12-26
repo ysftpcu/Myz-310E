@@ -82,3 +82,21 @@ Qwen3-1.7B (15 dk) ve SmolLM2-1.7B-Instruct (8 dk), L4.
 - **Kademeli kural doğrulanmadı:** Deney 5'te seçilen kural yeni sorularda %86, A'nın tek başına %92,5'inin altında (eşli fark anlamlı değil, p = 0,17). Hataların 17'sinden 16'sı düşünme metni 1024 token sınırında kesilen farklı boyutlu sorularda. Daha uzun sınırla sonucun ne olacağı denenmedi.
 - **Sistematik hata:** her iki modelde de probe eV'yi voltaj okuyor. Kontrolcünün eV ile ilgili hatalarının, Qwen3'te bütün yanlış "Evet"lerin (eV ile mV) kaynağı bu. Buradaki probe 12 sınıflı ve 8. katmanda; Deney 4'teki (9 sınıf, 10. katman) aynı boyutlu tek sembollü sorularda %99, buradaki %91.
 - **Gösterim notu:** Deney 5'in 48 sorusundan 5'inde payda parantezsizdi (`J·mol/mol·m`). Bunlar çıkarılınca A %90 yerine %88. Deney 6'da parantez kullanıldı.
+
+## deney7/ (MYZ310E_deney7_saglamlik.ipynb, scripts/statik_vektor_karsilastirmasi.py)
+
+Qwen3-1.7B ve SmolLM2-1.7B-Instruct, 54 dk (L4). Makale öncesi sağlamlık kontrolleri.
+
+| Dosya | İçerik |
+|---|---|
+| `deney7_summary.json` | A (aile-dışarıda probe), B (5 seed), C (patching), D (uzun düşünme) sonuçları |
+| `static_baselines.json` | Dil modeli olmadan: karakter n-gramları, GloVe, word2vec |
+| `deney7_long_thinking.csv`, `deney7_thinking_texts.jsonl` | Deney 6'nın 120 sorusu, 4096 token sınırı |
+| `V1`, `V2`, `V3` | A, C ve D figürleri |
+
+- **A. Harf benzerliği değil:** m, km, cm, mm, nm birlikte çıkarılınca (30 aile, 7 sınıf) probe Qwen3'te girdi gömmesinde %37, 10. katmanda %94; SmolLM2'de %44 ve %96. Karşılaştırma: karakter n-gramları %6–20, sabit kelime vektörleri %73–77. 10. katmanın en iyi taban çizgisine (word2vec, açık ad) farkı Qwen3'te +17 puan [3, 31], SmolLM2'de +19 [7, 32].
+- **Eski test kolaydı:** birim-dışarıda-bırak testinde sadece harflere bakan yöntem %76 yapıyor. O testteki %96 tek başına "model biliyor" kanıtı sayılmamalı; asıl kanıt A.
+- **B. Seed:** kontrolcünün dengeli doğruluğu 5 seed'de Qwen3 %94,4 ± 1,8, SmolLM2 %95,5 ± 0,4 (doğrudan %74,8 ± 2,0 ve %62,3 ± 2,8). Deney 4'teki %99 tek seed'in üst ucunda bir değer.
+- **C. Mekanizma iki modelde de var:** hiçbir çift elenmeden (192 çift) bilgi iki modelde de 15. katmanda (28 ve 24 katmanın) son pozisyona geçiyor; üç seed'de de aynı katman. SmolLM2'de etki küçük (logit farkı 0,29; Qwen3 4,81).
+- **D. Uzun düşünme:** 4096 token sınırıyla düşünme modu %83'ten %95,8'e çıkıyor (118/120 soru bitti, ort. 1064 token). A %92,5 ile arasındaki fark anlamlı değil (p = 0,42). A'nın üstünlüğü doğruluk değil, metin üretmemesi.
+- **Kademeli kural:** uzun sınırla %99,2 (A'ya karşı p = 0,02; düşünme moduna karşı p = 0,13), ort. 717 token. Sınır, kural 1024 tokende başarısız olduktan sonra ve aynı sorularda değiştirildi; bağımsız bir doğrulama değildir.
