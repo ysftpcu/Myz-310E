@@ -4,7 +4,7 @@
 
 **Soru:** Qwen3-1.7B, iki niceliğin aynı fiziksel boyutta olup olmadığına karar verirken gerçek boyuta mı, yoksa birim sembollerinin yüzeysel benzerliğine mi bakıyor? Boyut bilgisi modelin içinde nerede temsil ediliyor, karara nasıl taşınıyor ve bu bilgi daha güvenilir bir birim kontrolü için kullanılabilir mi?
 
-*English summary: A mechanistic interpretability study of how Qwen3 models judge whether two physical quantities share a dimension. The model encodes unit dimensions almost perfectly (held-out linear probe: 96–99%), yet its direct answers lean heavily on surface symbol overlap. Activation patching and subspace interventions show where and how the dimension signal reaches the answer. Thinking mode and larger models make better use of it. A probe that reads the dimension straight from the residual stream reaches 99% on single-symbol units with one forward pass, compared with 92% for thinking mode at about 530 generated tokens.*
+*English summary: A mechanistic interpretability study of how Qwen3 models judge whether two physical quantities share a dimension. The model encodes unit dimensions almost perfectly (held-out linear probe: 96–99%), yet its direct answers lean heavily on surface symbol overlap. Activation patching and subspace interventions show where and how the dimension signal reaches the answer. Thinking mode and larger models make better use of it. A probe that reads the dimension straight from the residual stream reaches 94 ± 2% balanced accuracy on single-symbol units (five seeds) with one forward pass, against 75 ± 2% for the model's direct answers. The probe still identifies 94–96% of units when whole unit families are held out (static word vectors: at most 77%), and the main results replicate in SmolLM2-1.7B.*
 
 ## Özet
 
@@ -12,7 +12,7 @@
 2. **Ama doğrudan cevapta kullanılmıyor:** Karar sembol benzerliğine neredeyse boyut kadar bakıyor. Aynı boyutta ama adı farklı birimlerde (s + h, J + eV) doğruluk %12.
 3. **Kullanıldığında karar ona dayanıyor:** Bilgi 15–17. katmanlarda cevaba taşınıyor. Sadece boyut alt uzayını değiştirmek cevabı %74 çeviriyor, aynı boyutta rastgele bir alt uzay %0.
 4. **Akıl yürütme ve ölçek düzeltiyor:** Düşünme modunda doğruluk %61'den %95'e çıkıyor. 4B modelde sembolün etkisi istatistiksel olarak kayboluyor.
-5. **Öneri:** Modelin iç temsilini okuyan bir birim kontrolcüsü. Tek sembollü birimlerde %99 doğru, metin üretmiyor. Üç model boyutunda da çalışıyor, görevi yapamayan 0.6B'de bile %96. Bileşik birimlerde sembolleri ayrı ayrı okuyup birleştiren sürüm yeni üretilmiş 120 eşitlikte %92,5 doğru ve bunlarda hiç yanlış "Evet" vermedi.
+5. **Öneri:** Modelin iç temsilini okuyan bir birim kontrolcüsü. Tek sembollü birimlerde 5 seed ortalaması %94 ± 2 (doğrudan cevap %75 ± 2), metin üretmiyor. Üç model boyutunda da çalışıyor; görevi yapamayan 0.6B'de bile %96 (tek seed). Bileşik birimlerde sembolleri ayrı ayrı okuyup birleştiren sürüm yeni üretilmiş 120 eşitlikte %92,5 doğru ve bunlarda hiç yanlış "Evet" vermedi.
 6. **Sağlamlık:** Tek kalıpla eğitilen kontrolcü altı farklı soru kalıbında %94–96, doğrudan cevap %61–78 (dengeli doğruluk). Aynı yöntem Llama mimarili SmolLM2-1.7B'de de çalışıyor (%89–96).
 7. **Harf benzerliği değil:** m, km, cm gibi bütün bir birim ailesi eğitimden çıkarıldığında probe hâlâ %94–96 doğru. Sadece harflere bakan yöntem %6–20, sabit kelime vektörleri en fazla %77. Bilginin cevaba geçtiği yer SmolLM2'de de 15. katman.
 
