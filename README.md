@@ -14,13 +14,14 @@
 4. **Akıl yürütme ve ölçek düzeltiyor:** Düşünme modunda doğruluk %61'den %95'e çıkıyor. 4B modelde sembolün etkisi istatistiksel olarak kayboluyor.
 5. **Öneri:** Modelin iç temsilini okuyan bir birim kontrolcüsü. Tek sembollü birimlerde %99 doğru, metin üretmiyor. Üç model boyutunda da çalışıyor, görevi yapamayan 0.6B'de bile %96. Bileşik birimlerde sembolleri ayrı ayrı okuyup birleştiren sürüm yeni üretilmiş 120 eşitlikte %92,5 doğru ve bunlarda hiç yanlış "Evet" vermedi.
 6. **Sağlamlık:** Tek kalıpla eğitilen kontrolcü altı farklı soru kalıbında %94–96, doğrudan cevap %61–78 (dengeli doğruluk). Aynı yöntem Llama mimarili SmolLM2-1.7B'de de çalışıyor (%89–96).
+7. **Harf benzerliği değil:** m, km, cm gibi bütün bir birim ailesi eğitimden çıkarıldığında probe hâlâ %94–96 doğru. Sadece harflere bakan yöntem %6–20, sabit kelime vektörleri en fazla %77. Bilginin cevaba geçtiği yer SmolLM2'de de 15. katman.
 
 ## Katkılar ve etkisi
 
 1. **Bilgi ile karar arasındaki farkın ölçülmesi.** Birim karşılaştırmasında boyut bilgisinin modelin içinde olduğu, ama doğrudan cevapta kullanılmadığı üç model boyutunda gösterildi (probe %96–99; aynı boyutlu tek sembollü birimlerde doğrudan cevap 0.6B %13, 1.7B %51, 4B %70).
 2. **Karşıt örnekli veri tasarımı.** Boyut eşitliği ile sembol örtüşmesi veride birbirinden ayrıldı. Böylece "model neye bakıyor?" sorusu sayısal olarak cevaplanabildi (1.7B'de sembol etkisi boyut etkisinin ~2/3'ü, 4B'de anlamsız).
 3. **Mekanizma ve nedensellik.** Boyut bilgisinin cevaba 15–17. katmanlarda, ağırlıklı olarak attention ile taşındığı ve kararı nedensel olarak etkilediği gösterildi. Birim kimliğinden ayrılmış bir boyut alt uzayını değiştirmek cevabı %74 çeviriyor, rastgele alt uzay %0.
-4. **Bir güvenlik aracı önerisi.** Modelin iç temsilinden boyut okuyan bir kontrolcü, tek sembollü birimlerde %96–99 doğru (üç model boyutunda), metin üretmeden tek ileri geçişle çalışıyor. Düşünme modu aynı sorularda %92 doğru ve soru başına ~530 token üretiyor.
+4. **İçeriden okuma.** Modelin iç temsilinden boyut okuyan kontrolcü, tek sembollü birimlerde doğrudan cevaptan çok daha doğru (5 seed'de %94 ± 2'ye karşı %75 ± 2) ve metin üretmiyor. Birim denetimi için hazır kütüphaneler (ör. Pint) zaten var; kontrolcünün değeri, modelin cevabında kullanmadığı bilgiyi içinde taşıdığını göstermesi.
 
 **Etkisi:** Küçük dil modellerinin fizik problemlerinde birim kontrolüne doğrudan güvenilmemeli. Daha güvenilir kontrol için ya model akıl yürütmeye zorlanmalı ya da modelin içindeki bilgi doğrudan okunmalı. İkincisi hem daha doğru hem çok daha ucuz. Model büyüdükçe doğrudan cevap iyileşiyor ama 4B'de bile kontrolcünün gerisinde kalıyor. Yöntem, modelin "bildiği ama kullanmadığı" bilgiyi bulup kullanılır hale getirmenin genel bir örneği.
 
@@ -38,6 +39,7 @@
 | Deney 4 · ölçek | Kontrolcü başka model boyutlarında da çalışıyor mu? | Evet. Tek sembollü birimlerde dengeli doğruluk, doğrudan / probe: 0.6B %56 / %96, 1.7B %74 / %99, 4B %85 / %99. 0.6B soruyu cevaplayamıyor ama iç temsili cevaplıyor. | `MYZ310E_deney4_0.6B.ipynb`, `_4B.ipynb` | `results/deney4_olcek` |
 | Deney 5 | Bileşik birimler ve alışılmadık eşitlikler (N ile J·mol/mol·m, J ile kg·m²·Hz², s ile J/W) nasıl çözülür? | Sembolleri ayrı ayrı içeriden okuyup üsleri toplamak (A): alışılmadık eşitliklerde %90 (doğrudan %35, düşünme %85), yanlış "Evet" hiç yok. Son token'dan okuyan probe (B) %40, modelin önyargısını öğreniyor. A + düşünme modu kademeli: Deney 2'de %97, yarı token. | `MYZ310E_deney5_bilesik_ve_alakasiz.ipynb` | `results/deney5` |
 | Deney 6 | Sonuçlar soru kalıbına, modele ve seçilen kurala bağlı mı? | Kontrolcü 6 kalıpta %94–96 (doğrudan %61–78), SmolLM2'de %89–96. 120 yeni bileşik eşitlikte A %92,5. Deney 5'teki kademeli kural **doğrulanmadı** (%86). | `MYZ310E_deney6_kaliplar.ipynb`, `_SmolLM2.ipynb` | `results/deney6`, `results/deney6_smollm2` |
+| Deney 7 | Sonuçlar harf benzerliğine, seed'e, tek modele ya da kısa düşünme sınırına mı bağlı? | Aile-dışarıda probe %94–96 (kelime vektörü %77). 5 seed: kontrolcü %94 ± 2. Patching SmolLM2'de tekrarlandı. 4096 tokenle düşünme %96, A ile farkı anlamlı değil; kademeli kural %99. | `MYZ310E_deney7_saglamlik.ipynb` | `results/deney7` |
 
 ### Bazı figürler
 
@@ -53,16 +55,19 @@
 | Kontrolcü her model boyutunda | Bileşik birimler ve alışılmadık eşitlikler |
 | ![R1](results/deney6/R1_phrasings.png) | ![R2](results/deney6/R2_new_composites.png) |
 | Altı soru kalıbı | Yeni bileşik eşitlikler |
+| ![V1](results/deney7/V1_family_out.png) | ![V2](results/deney7/V2_patching_two_models.png) |
+| Hiç görülmemiş birim aileleri | Bilgi cevaba nerede geçiyor (iki model) |
 
 ## Sınırlılıklar
 
 - Activation patching sadece modelin doğru cevapladığı 64 çiftte yapıldı. Mekanizma bulguları modelin başarılı olduğu durumları anlatıyor.
 - Boyut bilgisi tek bir doğrusal alt uzayda değil, yedekli olarak tutuluyor (Deney 3, kimlik takası %61).
-- Probe kontrolcüsü bileşik birimlere tutarlı biçimde genellenmiyor (N·m %100, J/s %22, W·s %0). Deney 5'teki ayrıştırma yöntemi (A) bunu kısmen çözüyor, ama aynı sembolü farklı konumlarda farklı okuyabiliyor: özdeş bileşik çiftlerde (N·m ile N·m) bile %83. Deney 5'te sonuçlara bakılarak seçilen kademeli kural yeni sorularda A'dan iyi çıkmadı (Deney 6).
+- Probe kontrolcüsü bileşik birimlere tutarlı biçimde genellenmiyor (N·m %100, J/s %22, W·s %0). Deney 5'teki ayrıştırma yöntemi (A) bunu kısmen çözüyor, ama aynı sembolü farklı konumlarda farklı okuyabiliyor: özdeş bileşik çiftlerde (N·m ile N·m) bile %83. Deney 5'te seçilen kademeli kural yeni sorularda 1024 tokenle A'dan iyi çıkmadı (Deney 6), 4096 tokenle çıktı (Deney 7); sınır sonradan değiştirildiği için bu bağımsız bir doğrulama değil.
 - Probe eV'yi sistematik olarak voltaj okuyor (iki model ailesinde de). Kontrolcü bu yüzden eV ile mV'yi aynı boyutta sayıyor.
-- Deney 6'da düşünme modu 1024 token ile sınırlıydı ve 120 sorunun 40'ında kesildi. Düşünme modunun doğruluğu bu yüzden olduğundan düşük olabilir.
+- Deney 2–6'daki düşünme modu 1024 token ile sınırlıydı. 4096 tokenle bileşik birimlerde A kadar doğru (Deney 7).
+- Birim-dışarıda-bırak testi kolay: km çıkarılınca m eğitimde kalıyor ve harf benzerliği tek başına %76 yapıyor. Deney 4'teki %99 da tek seed'in sonucu; 5 seed ortalaması %94.
 - Deney 2'deki "önce boyutları yaz" koşulunda (K2) cevapların 188/210'u metinden okunamadı. Bu koşul güvenilir sayılmamalı.
-- Deney 6 dışındaki sonuçlar tek bir soru şablonu ailesiyle üretildi. Patching ve alt uzay müdahalesi diğer kalıplarda ve SmolLM2'de tekrarlanmadı.
+- Deney 6 dışındaki sonuçlar tek bir soru şablonu ailesiyle üretildi. Alt uzay müdahalesi SmolLM2'de, patching diğer kalıplarda tekrarlanmadı.
 
 ## Klasör yapısı
 
@@ -85,6 +90,7 @@ results/
   deney5/                   U1–U2, bileşik ve alışılmadık eşitlik sonuçları
   deney6/                   R1–R2, altı soru kalıbı ve yeni bileşik eşitlikler
   deney6_smollm2/           aynı deney, SmolLM2-1.7B-Instruct
+  deney7/                   V1–V3, sağlamlık kontrolleri ve kelime vektörü karşılaştırması
 scripts/
   onek_analizi.py           F7'yi behavior.csv'den yeniden üretir (GPU gerekmez)
   olcek_figurleri.py        S1, S2 ve P3'ü sonuç dosyalarından yeniden üretir (GPU gerekmez)
@@ -106,8 +112,9 @@ scripts/
 | Deney 4 | 5 dk |
 | Deney 5 | 10 dk |
 | Deney 6 (Qwen3 / SmolLM2) | 15 / 8 dk |
+| Deney 7 | 55 dk |
 
-Deney 4–6 sorularını bu repodaki önceki sonuç dosyalarından okur. Yerelde CPU'da kod testi için `MYZ_TEST=1` ortam değişkeni küçük, rastgele ağırlıklı bir Qwen3 modeline geçer. Bu modda sayısal sonuçlar anlamsızdır.
+Deney 4–7 sorularını bu repodaki önceki sonuç dosyalarından okur. Yerelde CPU'da kod testi için `MYZ_TEST=1` ortam değişkeni küçük, rastgele ağırlıklı bir Qwen3 modeline geçer. Bu modda sayısal sonuçlar anlamsızdır.
 
 ```
 pip install -r requirements.txt
