@@ -6,6 +6,8 @@
 
 *English summary: A mechanistic interpretability study of how Qwen3 models judge whether two physical quantities share a dimension. The model encodes unit dimensions almost perfectly (held-out linear probe: 96–99%), yet its direct answers lean heavily on surface symbol overlap. Activation patching and subspace interventions show where and how the dimension signal reaches the answer. Thinking mode and larger models make better use of it. A probe that reads the dimension straight from the residual stream reaches 94 ± 2% balanced accuracy on single-symbol units (five seeds) with one forward pass, against 75 ± 2% for the model's direct answers. The probe still identifies 94–96% of units when whole unit families are held out (static word vectors: at most 77%), and the main results replicate in SmolLM2-1.7B.*
 
+**Sunumlar:** [1. sunum (PDF)](presentation/presentation_1.pdf) · [2. sunum (PDF)](presentation/presentation_2.pdf)
+
 ## Özet
 
 1. **Bilgi var:** Model birimlerin boyutunu içeride neredeyse hatasız tutuyor. Hiç görmediği birimlerde probe %96, rastgele model ve karıştırılmış etiketlerde ~%11.
@@ -77,7 +79,8 @@ data/
   fewshot_prompt.txt        kullanılan prompt'un tam metni
 notebooks/                  tüm deneyler (Colab'da çalışır)
 presentation/
-  sunum.pdf                 8 Aralık ders sunumu
+  presentation_1.pdf        1. sunum, 8 Aralık 2026
+  presentation_2.pdf        2. sunum, 22 Aralık 2026
 results/
   ana_deney/                F1–F6, davranış ve patching CSV'leri, summary.json
   kontrol_deneyi/           C1–C2, control_summary.json
